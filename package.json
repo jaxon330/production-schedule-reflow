@@ -1,0 +1,25 @@
+{
+  "name": "production-schedule-reflow",
+  "version": "1.0.0",
+  "private": "true",
+  "type": "module",
+  "description": "Production schedule reflow algorithm",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node --loader ts-node/esm src/index.ts",
+    "build": "tsc -p tsconfig.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jaxon330/production-schedule-reflow.git"
+  },
+  "dependencies": {
+    "luxon": "^3.7.2"
+  },
+  "devDependencies": {
+    "@types/luxon": "^3.7.1",
+    "@types/node": "^25.0.9",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
