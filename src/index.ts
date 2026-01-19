@@ -2,6 +2,8 @@
 import { ReflowService } from "./reflow/reflow.service.js";
 import { scenario1 } from "./data/scenario1.js";
 import { scenario2 } from "./data/scenario2.js";
+import { scenario3 } from "./data/scenario3.js";
+import type { ReflowInput } from "./reflow/types.js";
 
 function printSchedule(title: string, workOrders: any[]) {
   console.log(`\n=== ${title} ===`);
@@ -16,7 +18,7 @@ function printSchedule(title: string, workOrders: any[]) {
 
 const service = new ReflowService();
 
-function runScenario(label: string, input: typeof scenario1) {
+function runScenario(label: string, input: ReflowInput) {
   console.log(`\n######## ${label} ########`);
   printSchedule("BEFORE", input.workOrders);
   const result = service.reflow(input);
@@ -27,5 +29,6 @@ function runScenario(label: string, input: typeof scenario1) {
   console.log(result.explanations);
 }
 
-runScenario("SCENARIO 1", scenario1);
-runScenario("SCENARIO 2", scenario2);
+runScenario("SCENARIO 1: Dependency + shift pause/resume", scenario1);
+runScenario("SCENARIO 2: WorkCenter maintenance window", scenario2);
+runScenario("SCENARIO 3: Fixed maintenance work order", scenario3);
