@@ -5,6 +5,9 @@ This project implements a production schedule reflow algorithm for manufacturing
 Given work orders, work centers, and constraints, it produces an updated schedule with changes
 and explanations when disruptions occur.
 
+## Demo Video
+Loom demo (5-8 min): https://www.loom.com/share/209bea9c4e3a4ab4b3d9a1ef00deb1ac
+
 ## How to Run
 ```bash
 npm install

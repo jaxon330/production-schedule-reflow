@@ -16,10 +16,26 @@ function printSchedule(title: string, workOrders: any[]) {
   }
 }
 
+function printWorkCenters(title: string, workCenters: ReflowInput["workCenters"]) {
+  console.log(`\n=== ${title} ===`);
+  for (const wc of workCenters) {
+    const shifts = wc.data.shifts
+      .map((s) => `D${s.dayOfWeek} ${s.startHour}:00-${s.endHour}:00`)
+      .join(", ");
+    const maintenance = (wc.data.maintenanceWindows ?? [])
+      .map((m) => `${m.startDate} -> ${m.endDate}`)
+      .join(", ");
+    console.log(`${wc.docId} ${wc.data.name}`);
+    console.log(`  shifts: ${shifts || "none"}`);
+    console.log(`  maintenance: ${maintenance || "none"}`);
+  }
+}
+
 const service = new ReflowService();
 
 function runScenario(label: string, input: ReflowInput) {
   console.log(`\n######## ${label} ########`);
+  printWorkCenters("WORK CENTERS", input.workCenters);
   printSchedule("BEFORE", input.workOrders);
   const result = service.reflow(input);
   printSchedule("AFTER", result.updatedWorkOrders);
